@@ -1,7 +1,7 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Typing effect for the role line.
-const roles = ['Full-Stack Developer', 'AI Researcher', 'PHP & MySQL Developer', 'Network Trainee at SLT'];
+const roles = ['Full-Stack Developer', 'Web Developer', 'AI Researcher', 'ICT Graduate', 'Network Trainee at SLT'];
 const typed = document.getElementById('typed');
 if (!reduce) {
   let r = 0, c = roles[0].length, deleting = true;
