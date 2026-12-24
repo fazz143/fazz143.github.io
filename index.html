@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathima Fazila | Full-Stack Developer</title>
+<meta name="description" content="Fathima Fazila, full-stack developer and ICT graduate with research in audio deepfake detection. Open to remote roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Fathima Fazila</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Fathima Fazila</h1>
+      <p class="role">Full-stack developer with a research background in audio deepfake detection</p>
+      <p class="intro">I build complete web applications, from the database to the interface, and I study how deep learning models behave when real-world audio is distorted. Based in Batticaloa, Sri Lanka, and open to remote roles.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="Fathima_Fazila_CV.pdf" download>Download CV</a>
+        <a class="btn ghost" href="mailto:fazfathi143@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <figure class="signal" aria-labelledby="signal-cap">
+      <div class="signal-head">
+        <span class="signal-title">One speech clip, three ways</span>
+        <div class="filters" role="group" aria-label="Apply a filter">
+          <button type="button" data-filter="original" aria-pressed="true">Original</button>
+          <button type="button" data-filter="low" aria-pressed="false">Low-pass</button>
+          <button type="button" data-filter="high" aria-pressed="false">High-pass</button>
+        </div>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="axis" aria-hidden="true"><span>0 kHz</span><span>Frequency</span><span>8 kHz</span></div>
+      <figcaption id="signal-cap">My research tested four detectors on filtered audio. When low-pass filtering removed the high frequencies, the models flagged far more real speech as fake.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap about-grid">
+    <h2>About</h2>
+    <div class="about-text">
+      <p>I am an ICT graduate from the South Eastern University of Sri Lanka. During my degree I developed a full web platform for a company client on my own, and my final-year research compared four deep learning models for detecting AI-generated speech.</p>
+      <p>I am now an IT Network Trainee at Sri Lanka Telecom, where I work with routers, fibre broadband and enterprise network services. That mix of software, AI and networking helps me understand how a system works from end to end.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Degree</dt><dd>BA (Hons) in ICT, 2026</dd></div>
+      <div><dt>Now</dt><dd>IT Network Trainee, Sri Lanka Telecom</dd></div>
+      <div><dt>Languages</dt><dd>Tamil, English</dd></div>
+      <div><dt>Looking for</dt><dd>Remote full-stack, AI or IT roles</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="experience" class="section tinted">
+  <div class="wrap">
+    <h2>Experience and education</h2>
+    <ol class="timeline">
+      <li>
+        <time>Jul 2026 to present</time>
+        <div>
+          <h3>IT Network Trainee</h3>
+          <p class="where">Sri Lanka Telecom PLC, Batticaloa</p>
+          <p>I configure routers and customer equipment during field visits and have trained in GPON/FTTH provisioning, fault handling, IP VPN, SD-WAN and VoIP.</p>
+        </div>
+      </li>
+      <li>
+        <time>2022 to 2026</time>
+        <div>
+          <h3>BA (Hons) in Information and Communication Technology</h3>
+          <p class="where">South Eastern University of Sri Lanka</p>
+          <p>Final-year research on the robustness and explanation stability of audio deepfake detectors. Thesis defended in December 2026, with a research paper in preparation.</p>
+        </div>
+      </li>
+      <li>
+        <time>2022 to 2023</time>
+        <div>
+          <h3>Diploma in Web Development</h3>
+          <p class="where">Buldosoft Academy</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="feature">
+      <div class="feature-main">
+        <h3>Educational Pathway Platform</h3>
+        <p>A web platform for Aero Launch Pvt Ltd that connects students with universities, courses and career guidance. I developed the whole system: the interface, the PHP backend and the MySQL database.</p>
+        <ul class="points">
+          <li>Student sign-up and login with hashed passwords</li>
+          <li>Course applications with CV upload and a personal dashboard</li>
+          <li>Career guidance appointment booking</li>
+          <li>Admin panel to add, edit and delete courses and review applicants</li>
+        </ul>
+        <a class="link" href="https://github.com/fazz143/educational-pathway-platform">View code on GitHub</a>
+      </div>
+      <ul class="tags" aria-label="Built with"><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+    </article>
+
+    <article class="feature">
+      <div class="feature-main">
+        <h3>Audio deepfake detection under frequency filtering</h3>
+        <p>My final-year research. I trained and compared ResNet50, RawNet2, Wav2Vec2 and HuBERT on 10,870 audio clips, then tested how their predictions and explanations held up under ten frequency filters.</p>
+        <ul class="points">
+          <li>Split the data by book so every model was tested on unseen material</li>
+          <li>Found and removed a high-frequency shortcut that inflated results</li>
+          <li>Measured robustness with F1, ROC-AUC, EER and flip rate</li>
+          <li>Checked explanation stability with Integrated Gradients</li>
+        </ul>
+        <p class="note">Research paper in preparation</p>
+      </div>
+      <ul class="tags" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>Explainable AI</li></ul>
+    </article>
+
+    <div class="more">
+      <article class="mini">
+        <h3>Network intrusion detection</h3>
+        <p>A Python system trained on the NSL-KDD dataset. XGBoost reached an 81.5% attack recall rate.</p>
+        <p class="stack">Python, XGBoost, Logistic Regression</p>
+      </article>
+      <article class="mini">
+        <h3>Language proficiency prediction</h3>
+        <p>A model that predicts student language proficiency levels, reaching 98.57% accuracy with class weighting.</p>
+        <p class="stack">Python, machine learning</p>
+      </article>
+      <article class="mini">
+        <h3>Click &amp; Buy</h3>
+        <p>A responsive demo online store with product listings, a cart and shop pages.</p>
+        <p class="stack">WordPress</p>
+        <a class="link" href="https://clickbuy12.wordpress.com">Visit the live site</a>
+      </article>
+      <article class="mini">
+        <h3>EDU IT website</h3>
+        <p>A responsive five-page website for an IT education centre.</p>
+        <p class="stack">HTML, CSS, JavaScript, Bootstrap</p>
+        <a class="link" href="https://github.com/fazz143/EDU_IT_website">View code on GitHub</a>
+      </article>
+      <article class="mini">
+        <h3>Campus network design</h3>
+        <p>A simulated campus network with configured routers and switches, IP addressing, subnetting, DHCP and DNS.</p>
+        <p class="stack">Cisco Packet Tracer</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section tinted">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Web development</h3><p>HTML5, CSS, JavaScript, Bootstrap, PHP, WordPress, MySQL</p></div>
+      <div><h3>AI and data</h3><p>Python, PyTorch, Hugging Face, machine learning, deep learning, explainable AI</p></div>
+      <div><h3>Networking</h3><p>TCP/IP, subnetting, DHCP, DNS, router configuration, GPON/FTTH, IP VPN, SD-WAN</p></div>
+      <div><h3>Tools</h3><p>Git, GitHub, Google Colab, Cisco Packet Tracer, Adobe Photoshop, Canva</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="contact-lead">I am open to remote full-stack, AI and IT roles. The quickest way to reach me is by email.</p>
+    <a class="email" href="mailto:fazfathi143@gmail.com">fazfathi143@gmail.com</a>
+    <ul class="socials">
+      <li><a href="https://www.linkedin.com/in/fathima-fazila-0b52672a4">LinkedIn</a></li>
+      <li><a href="https://github.com/fazz143">GitHub</a></li>
+      <li><a href="Fathima_Fazila_CV.pdf" download>Download CV</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">Fathima Fazila, Batticaloa, Sri Lanka</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
