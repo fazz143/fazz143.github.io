@@ -85,3 +85,68 @@ const cio = new IntersectionObserver(entries => entries.forEach(e => {
   requestAnimationFrame(step);
 }), { threshold: 0.6 });
 counters.forEach(c => cio.observe(c));
+
+// Projects from GitHub. Any public repository with the topic "portfolio" gets a card here by itself.
+// The card uses the repository name, description, language, topics and website.
+// Picture: cover.jpg in the repository, or GitHub's own preview picture if there is none.
+const GITHUB_USER = 'fazz143';
+
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+const tidy = name => name.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, c => c.toUpperCase());
+
+function projectCard(repo) {
+  const site = /^https?:\/\//.test(repo.homepage || '') ? repo.homepage : '';
+  const card = element('article', 'card');
+
+  const picture = element('a', 'card-img');
+  picture.href = site || repo.html_url;
+  const img = element('img');
+  img.alt = tidy(repo.name) + ' preview';
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = `https://opengraph.githubassets.com/1/${repo.full_name}`;
+  };
+  img.src = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/cover.jpg`;
+  picture.append(img, element('span', 'visit', site ? 'Visit Site' : 'View Code'));
+
+  const body = element('div', 'card-body');
+  const topics = repo.topics.filter(t => t !== 'portfolio').map(tidy);
+  const tech = [...new Set([repo.language, ...topics].filter(Boolean))].slice(0, 5);
+  body.append(element('h4', '', tidy(repo.name)));
+  if (tech.length) body.append(element('p', 'tech', tech.join(', ')));
+  if (repo.description) body.append(element('p', '', repo.description));
+
+  const links = element('p', 'links');
+  const code = element('a', '', 'View code');
+  code.href = repo.html_url;
+  links.append(code);
+  if (site) {
+    const live = element('a', '', 'Visit live site');
+    live.href = site;
+    links.append(' ', live);
+  }
+  body.append(links);
+  card.append(picture, body);
+  return card;
+}
+
+async function loadGitHubProjects() {
+  const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=created`);
+  if (!res.ok) return; // the projects written in the page are still shown
+  const written = new Set([...document.querySelectorAll('#projects a')].map(a => a.href.toLowerCase()));
+  const repos = (await res.json()).filter(repo =>
+    repo.topics?.includes('portfolio') && !repo.fork && !written.has(repo.html_url.toLowerCase()));
+  if (!repos.length) return;
+
+  document.getElementById('featured').append(...repos.map(projectCard));
+  const count = document.getElementById('project-count');
+  count.dataset.count = +count.dataset.count + repos.length;
+  count.textContent = count.dataset.count;
+}
+loadGitHubProjects().catch(() => {});

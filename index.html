@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -42,7 +42,6 @@
       <div class="buttons anim" style="--d:.7s">
         <a class="btn btn-fill" href="#projects">View Projects</a>
         <a class="btn btn-line" href="#contact">Hire Me</a>
-        <a class="btn btn-line" href="Fathima_Fazila_CV.pdf" download>Download CV</a>
       </div>
     </div>
     <div class="hero-art anim" style="--d:.4s" aria-hidden="true">
@@ -60,8 +59,20 @@
   <div class="wrap">
     <h2 class="title reveal">My <span class="grad">Projects</span></h2>
 
-    <h3 class="subtitle reveal">Featured Projects</h3>
-    <div class="cards">
+    <div class="cards" id="featured">
+      <article class="card reveal">
+        <a class="card-img" href="https://ictwithfaz.com.lk">
+          <img src="images/ictwithfaz.jpg" alt="ICT with Faz portal home page" width="960" height="600">
+          <span class="visit">Visit Site</span>
+        </a>
+        <div class="card-body">
+          <h4>ICT with Faz Academy Portal</h4>
+          <p class="tech">PHP, MySQL, JavaScript, HTML, CSS</p>
+          <p>Live web portal for an A/L ICT academy. The teacher manages classes, recordings, notes, timetable and exam marks from one dashboard, and students follow their lessons and progress.</p>
+          <p class="links"><a href="https://ictwithfaz.com.lk">Visit live site</a> <a href="https://github.com/fazz143/ict-with-faz-portal">View code</a></p>
+        </div>
+      </article>
+
       <article class="card reveal">
         <a class="card-img" href="https://github.com/fazz143/educational-pathway-platform">
           <img src="images/platform.jpg" alt="Educational Pathway Platform home page" width="960" height="600">
@@ -72,6 +83,19 @@
           <p class="tech">PHP, MySQL, JavaScript, HTML, CSS</p>
           <p>Full-stack platform for Aero Launch Pvt Ltd connecting students with universities, courses and career guidance, with student accounts, course applications, appointment booking and an admin dashboard. I developed the whole system.</p>
           <p class="links"><a href="https://github.com/fazz143/educational-pathway-platform">View code</a></p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <a class="card-img" href="https://github.com/fazz143/screenguard">
+          <img src="images/screenguard.jpg" alt="ScreenGuard hiding the screen because someone else is looking" width="960" height="600">
+          <span class="visit">View Code</span>
+        </a>
+        <div class="card-body">
+          <h4>ScreenGuard</h4>
+          <p class="tech">Electron, JavaScript, TensorFlow.js</p>
+          <p>Windows desktop app that hides the screen when someone else is looking at it. Face detection runs on the computer itself, the camera turns on only in the apps the user chooses, and no pictures are saved or sent.</p>
+          <p class="links"><a href="https://github.com/fazz143/screenguard">View code</a></p>
         </div>
       </article>
 
@@ -89,15 +113,15 @@
       </article>
 
       <article class="card reveal">
-        <a class="card-img" href="https://clickbuy12.wordpress.com">
-          <img src="images/clickbuy.jpg" alt="Click and Buy online store home page" width="960" height="576">
-          <span class="visit">Visit Site</span>
+        <a class="card-img" href="https://github.com/fazz143/network-intrusion-detection">
+          <img src="images/intrusion.jpg" alt="Chart of attacks found by XGBoost in each attack family" width="960" height="600">
+          <span class="visit">View Code</span>
         </a>
         <div class="card-body">
-          <h4>Click &amp; Buy</h4>
-          <p class="tech">WordPress</p>
-          <p>Responsive e-commerce demo store with product listings, deals and shop pages, built and designed in WordPress.</p>
-          <p class="links"><a href="https://clickbuy12.wordpress.com">Visit live site</a></p>
+          <h4>Network Intrusion Detection</h4>
+          <p class="tech">Python, XGBoost</p>
+          <p>Machine learning project that separates normal network traffic from attacks. XGBoost found 80.8% of the attacks in the official NSL-KDD test file, compared with 53.6% for Logistic Regression.</p>
+          <p class="links"><a href="https://github.com/fazz143/network-intrusion-detection">View code</a></p>
         </div>
       </article>
 
@@ -113,27 +137,18 @@
           <p class="links"><a href="https://github.com/fazz143/EDU_IT_website">View code</a></p>
         </div>
       </article>
-    </div>
 
-    <h3 class="subtitle reveal">Machine Learning &amp; Networking</h3>
-    <div class="mini-cards">
-      <article class="mini reveal">
-        <div class="mini-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h4>Network Intrusion Detection</h4>
-        <p class="tech">Python, XGBoost</p>
-        <p>Detects network attacks on the NSL-KDD dataset, reaching <strong class="grad">81.5%</strong> attack recall.</p>
-      </article>
-      <article class="mini reveal">
-        <div class="mini-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-        <h4>Language Proficiency Prediction</h4>
-        <p class="tech">Python, Machine Learning</p>
-        <p>Predicts student language proficiency levels with <strong class="grad">98.57%</strong> accuracy.</p>
-      </article>
-      <article class="mini reveal">
-        <div class="mini-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div>
-        <h4>Campus Network Design</h4>
-        <p class="tech">Cisco Packet Tracer</p>
-        <p>Campus network with routers, switches, IP addressing, subnetting, DHCP and DNS.</p>
+      <article class="card reveal">
+        <a class="card-img" href="https://clickbuy12.wordpress.com">
+          <img src="images/clickbuy.jpg" alt="Click and Buy online store home page" width="960" height="576">
+          <span class="visit">Visit Site</span>
+        </a>
+        <div class="card-body">
+          <h4>Click &amp; Buy</h4>
+          <p class="tech">WordPress</p>
+          <p>Responsive e-commerce demo store with product listings, deals and shop pages, built and designed in WordPress.</p>
+          <p class="links"><a href="https://clickbuy12.wordpress.com">Visit live site</a></p>
+        </div>
       </article>
     </div>
   </div>
@@ -215,7 +230,7 @@
         <div class="edu"><h5>Cambridge English Entry Level Certificate</h5><p>ESOL International</p></div>
         <div class="stats">
           <div><strong class="grad" data-count="4">4</strong><span>AI models compared</span></div>
-          <div><strong class="grad" data-count="7">7</strong><span>Projects built</span></div>
+          <div><strong class="grad" id="project-count" data-count="7">7</strong><span>Projects built</span></div>
         </div>
       </div>
     </div>
@@ -234,7 +249,7 @@
         <a class="c-item" href="https://github.com/fazz143"><span class="c-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span><small>GitHub</small>github.com/fazz143</span></a>
         <div class="c-item"><span class="c-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Location</small>Batticaloa, Sri Lanka</span></div>
       </div>
-      <a class="btn btn-fill" href="Fathima_Fazila_CV.pdf" download>Download My CV</a>
+      <a class="btn btn-fill" href="mailto:fazfathi143@gmail.com">Email Me</a>
     </div>
   </div>
 </section>
@@ -247,6 +262,6 @@
   </div>
 </footer>
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
