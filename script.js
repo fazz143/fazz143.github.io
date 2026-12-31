@@ -1,7 +1,7 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Typing effect for the role line.
-const roles = ['Full-Stack Developer', 'Web Developer', 'AI Researcher', 'ICT Graduate', 'Network Trainee at SLT'];
+const roles = ['Full-Stack Developer', 'Web Developer', 'ICT Graduate'];
 const typed = document.getElementById('typed');
 if (!reduce) {
   let r = 0, c = roles[0].length, deleting = true;
@@ -15,6 +15,8 @@ if (!reduce) {
     setTimeout(tick, wait);
   }, 2600);
 }
+
+document.getElementById('year').textContent = new Date().getFullYear();
 
 // Equaliser bars on the research card.
 const wave = document.getElementById('wave');
@@ -54,6 +56,7 @@ btn.addEventListener('click', () => {
 links.forEach(a => a.addEventListener('click', () => {
   menu.classList.remove('open');
   btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Open menu');
 }));
 
 // Reveal on scroll, a little apart within each group.
